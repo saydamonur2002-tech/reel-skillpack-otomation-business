@@ -1,3 +1,8 @@
 version: v2
 locks:
+  f/otonom_bulut/modul_compute: 22c5da79fbc0afe19418fc65927863d324644c6150802151cd2a0e6ffb62998f
+  f/otonom_bulut/modul_data: 9be8c31fad7d688aed4b0430e13f1861f009bc83e0efe1ba5bddc3a768ac9368
+  f/otonom_bulut/modul_database: 9d52476202378dcb0fc22793fd655b692c54733bdb0faf0c63baf075a13c790c
+  f/otonom_bulut/modul_economics: a8ad8e54dfb88f9e0b189c07c3dfc5d6bbac0d6ad7f175bb40a5bba1bb7a5d18
+  f/otonom_bulut/modul_storage: 7f86329702d8518df08130d6e13596ea76ab665e0e82a85a2900296754f57b20
   f/otonom_bulut/router: 4306e8abb32d84e4a426045132a3b1b5c77f6da3ed0ef279f4069b3e06bb18b6
