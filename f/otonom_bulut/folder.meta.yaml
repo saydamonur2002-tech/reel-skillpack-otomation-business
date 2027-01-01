@@ -1,0 +1,7 @@
+summary: 'Otonom bulut otomasyonu — katalog yönlendirici + 12 kategori modülü
+  (kaynak: saydamonur2002-tech/business-otomasion-deterministik-pack)'
+display_name: otonom_bulut
+extra_perms:
+  u/saydamonur2002: true
+owners:
+  - u/saydamonur2002
