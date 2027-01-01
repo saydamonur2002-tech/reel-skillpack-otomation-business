@@ -1,5 +1,6 @@
 version: v2
 locks:
+  f/otonom_bulut/anti_jepa_karsilastirma: ef93be969c7df98b26a69a4392415da190dd4fc522c950ee207cdba19934923e
   f/otonom_bulut/modul_compute: 22c5da79fbc0afe19418fc65927863d324644c6150802151cd2a0e6ffb62998f
   f/otonom_bulut/modul_continuity: edafc9c2658e8138fc7f7607aba0f2905c9a5c2327d633d50a41fe78e00bea01
   f/otonom_bulut/modul_cross_domain: 6e2ce1bdb28c4da55be1b2c920a3a0222e1275ac5f131c5949a378bf1cacb3b1
