@@ -1,0 +1,327 @@
+summary: Otonom bulut — yatay 12 kategori (paralel), her biri kendi dar kapsamında
+description: 'Yönlendirici istenen görev kimliklerini doğrular ve 12 kategoriye
+  dağıtır; 12 kategori branchall/parallel ile YATAY çalışır — tek sıra yoktur,
+  her kategori repodaki kendi kapsamında (kendi kayıt defteri, kendi bağlaması,
+  kendi fail-closed davranışı) iş yapar. Kategoriler: compute, storage,
+  database, network, security, deployment, monitoring, data, integration,
+  economics, continuity (11 domain) + cross_domain. Yürütücü bağlaması olmayan
+  görevler BLOCKED_NO_EXECUTOR, tanınmayan kimlik UNKNOWN_TASK döner; yeni
+  yürütücü tanımlanmaz. Son adım yalnızca sayıları toplar. Kaynak:
+  saydamonur2002-tech/business-otomasion-deterministik-pack —
+  catalogs/cloud-automation-triplets.json (36 grup / 11 kategori / 106 benzersiz
+  görev).'
+value:
+  modules:
+    - id: router
+      summary: Katalog yönlendirici — doğrular, 12 kategoriye dağıtır
+      value:
+        type: script
+        input_transforms:
+          task_ids:
+            type: javascript
+            expr: flow_input.task_ids
+        path: f/otonom_bulut/router
+    - id: kategoriler
+      summary: 12 kategori — yatay, paralel, her biri kendi dar kapsamında
+      value:
+        type: branchall
+        branches:
+          - summary: compute — Hesaplama (CLOUD-G01..G03)
+            modules:
+              - id: modul_compute
+                summary: compute kategorisi
+                value:
+                  type: script
+                  input_transforms:
+                    girdi:
+                      type: javascript
+                      expr: flow_input.girdi
+                    task_ids:
+                      type: javascript
+                      expr: ((results.router.by_domain || {})["compute"] || [])
+                  path: f/otonom_bulut/modul_compute
+                skip_if:
+                  expr: '!((results.router.by_domain || {})["compute"] || []).length'
+            expr: ''
+            parallel: true
+            skip_failure: false
+          - summary: storage — Depolama (CLOUD-G04..G06)
+            modules:
+              - id: modul_storage
+                summary: storage kategorisi
+                value:
+                  type: script
+                  input_transforms:
+                    girdi:
+                      type: javascript
+                      expr: flow_input.girdi
+                    task_ids:
+                      type: javascript
+                      expr: ((results.router.by_domain || {})["storage"] || [])
+                  path: f/otonom_bulut/modul_storage
+                skip_if:
+                  expr: '!((results.router.by_domain || {})["storage"] || []).length'
+            expr: ''
+            parallel: true
+            skip_failure: false
+          - summary: database — Veritabanı (CLOUD-G07..G09)
+            modules:
+              - id: modul_database
+                summary: database kategorisi
+                value:
+                  type: script
+                  input_transforms:
+                    girdi:
+                      type: javascript
+                      expr: flow_input.girdi
+                    task_ids:
+                      type: javascript
+                      expr: ((results.router.by_domain || {})["database"] || [])
+                  path: f/otonom_bulut/modul_database
+                skip_if:
+                  expr: '!((results.router.by_domain || {})["database"] || []).length'
+            expr: ''
+            parallel: true
+            skip_failure: false
+          - summary: network — Ağ (CLOUD-G10..G12 + G34)
+            modules:
+              - id: modul_network
+                summary: network kategorisi
+                value:
+                  type: script
+                  input_transforms:
+                    girdi:
+                      type: javascript
+                      expr: flow_input.girdi
+                    task_ids:
+                      type: javascript
+                      expr: ((results.router.by_domain || {})["network"] || [])
+                  path: f/otonom_bulut/modul_network
+                skip_if:
+                  expr: '!((results.router.by_domain || {})["network"] || []).length'
+            expr: ''
+            parallel: true
+            skip_failure: false
+          - summary: security — Kimlik ve güvenlik (CLOUD-G13..G15 + G33)
+            modules:
+              - id: modul_security
+                summary: security kategorisi
+                value:
+                  type: script
+                  input_transforms:
+                    girdi:
+                      type: javascript
+                      expr: flow_input.girdi
+                    task_ids:
+                      type: javascript
+                      expr: ((results.router.by_domain || {})["security"] || [])
+                  path: f/otonom_bulut/modul_security
+                skip_if:
+                  expr: '!((results.router.by_domain || {})["security"] || []).length'
+            expr: ''
+            parallel: true
+            skip_failure: false
+          - summary: deployment — Yazılım dağıtımı (CLOUD-G16..G18 + G33)
+            modules:
+              - id: modul_deployment
+                summary: deployment kategorisi
+                value:
+                  type: script
+                  input_transforms:
+                    girdi:
+                      type: javascript
+                      expr: flow_input.girdi
+                    task_ids:
+                      type: javascript
+                      expr: ((results.router.by_domain || {})["deployment"] || [])
+                  path: f/otonom_bulut/modul_deployment
+                skip_if:
+                  expr: '!((results.router.by_domain || {})["deployment"] || []).length'
+            expr: ''
+            parallel: true
+            skip_failure: false
+          - summary: monitoring — İzleme ve denetim (CLOUD-G19..G21 + G34)
+            modules:
+              - id: modul_monitoring
+                summary: monitoring kategorisi
+                value:
+                  type: script
+                  input_transforms:
+                    girdi:
+                      type: javascript
+                      expr: flow_input.girdi
+                    task_ids:
+                      type: javascript
+                      expr: ((results.router.by_domain || {})["monitoring"] || [])
+                  path: f/otonom_bulut/modul_monitoring
+                skip_if:
+                  expr: '!((results.router.by_domain || {})["monitoring"] || []).length'
+            expr: ''
+            parallel: true
+            skip_failure: false
+          - summary: data — Veri işleme (CLOUD-G22..G25)
+            modules:
+              - id: modul_data
+                summary: data kategorisi
+                value:
+                  type: script
+                  input_transforms:
+                    girdi:
+                      type: javascript
+                      expr: flow_input.girdi
+                    task_ids:
+                      type: javascript
+                      expr: ((results.router.by_domain || {})["data"] || [])
+                  path: f/otonom_bulut/modul_data
+                skip_if:
+                  expr: '!((results.router.by_domain || {})["data"] || []).length'
+            expr: ''
+            parallel: true
+            skip_failure: false
+          - summary: integration — Entegrasyon ve orkestrasyon (CLOUD-G26..G28 + G35)
+            modules:
+              - id: modul_integration
+                summary: integration kategorisi
+                value:
+                  type: script
+                  input_transforms:
+                    girdi:
+                      type: javascript
+                      expr: flow_input.girdi
+                    task_ids:
+                      type: javascript
+                      expr: ((results.router.by_domain || {})["integration"] || [])
+                  path: f/otonom_bulut/modul_integration
+                skip_if:
+                  expr: '!((results.router.by_domain || {})["integration"] || []).length'
+            expr: ''
+            parallel: true
+            skip_failure: false
+          - summary: economics — Ekonomik kaynak yönetimi (CLOUD-G29, G30, G36)
+            modules:
+              - id: modul_economics
+                summary: economics kategorisi
+                value:
+                  type: script
+                  input_transforms:
+                    girdi:
+                      type: javascript
+                      expr: flow_input.girdi
+                    task_ids:
+                      type: javascript
+                      expr: ((results.router.by_domain || {})["economics"] || [])
+                  path: f/otonom_bulut/modul_economics
+                skip_if:
+                  expr: '!((results.router.by_domain || {})["economics"] || []).length'
+            expr: ''
+            parallel: true
+            skip_failure: false
+          - summary: continuity — Sistem sürekliliği (CLOUD-G31, G32 + G34)
+            modules:
+              - id: modul_continuity
+                summary: continuity kategorisi
+                value:
+                  type: script
+                  input_transforms:
+                    girdi:
+                      type: javascript
+                      expr: flow_input.girdi
+                    task_ids:
+                      type: javascript
+                      expr: ((results.router.by_domain || {})["continuity"] || [])
+                  path: f/otonom_bulut/modul_continuity
+                skip_if:
+                  expr: '!((results.router.by_domain || {})["continuity"] || []).length'
+            expr: ''
+            parallel: true
+            skip_failure: false
+          - summary: cross_domain — çapraz grup denetimi (CLOUD-G33, G34)
+            modules:
+              - id: modul_cross_domain
+                summary: cross_domain kategorisi — yalnızca sahibine işaret eder
+                value:
+                  type: script
+                  input_transforms:
+                    task_ids:
+                      type: javascript
+                      expr: Object.values(results.router.cross_domain || {}).flatMap(g => g.tasks)
+                  path: f/otonom_bulut/modul_cross_domain
+                skip_if:
+                  expr: '!Object.keys(results.router.cross_domain || {}).length'
+            expr: ''
+            parallel: true
+            skip_failure: false
+        parallel: true
+    - id: toplama
+      summary: Sayı toplayıcı — 12 branşın işlem/çıktı/hata dökümü
+      value:
+        type: script
+        input_transforms:
+          sonuclar:
+            type: javascript
+            expr: results.kategoriler
+        path: f/otonom_bulut/toplama
+  groups:
+    - summary: Yönlendirme
+      color: blue
+      end_id: router
+      note: 106 kayıtlı kimlik doğrulanır ve 12 kategoriye dağıtılır. Hiçbir görev
+        çalıştırmaz.
+      start_id: router
+    - summary: 12 kategori — yatay, paralel
+      color: green
+      end_id: kategoriler
+      note: 'branchall/parallel: 12 branş aynı anda, tek sıra olmadan çalışır. Her
+        branş repodaki kendi kapsamında kalır (kendi kayıt defteri + kendi
+        bağlaması).'
+      start_id: kategoriler
+    - summary: Sayı toplama
+      color: gray
+      end_id: toplama
+      note: Yalnızca branşların beyan ettiği ok/blocked/unknown/error sayılarını
+        toplar.
+      start_id: toplama
+  notes:
+    - id: yatay_not
+      type: free
+      color: yellow
+      position:
+        x: -375
+        y: 0
+      size:
+        height: 406
+        width: 275
+      text: >-
+        **Yatay yapı:** 12 kategori kendi dar kapsamında paralel çalışır; dikey
+        bir zincir yoktur.
+
+
+        **Bağlı olan tek şey:** yönlendirici (hangi kategoriye hangi görev) ve
+        toplayıcı (sayılar).
+
+
+        **Bağımlılık sırası:** `verified_methods.json` içindeki `data.05 →
+        database.03 → data.12 / economics.03` zinciri bu akışta kategoriler
+        arası olarak zorlanmaz — yatay yapı gereği kategoriler birbirini
+        beklemez. Bu sıra ANTİ-JEPA yöntem zincirinde korunur.
+
+
+        **Kaynak katalog:** `catalogs/cloud-automation-triplets.json`
+        (2026-12-29, `catalog_only`) — 36 grup, 11 kategori, 108 üye yuvası, 106
+        benzersiz görev. 102 görev yürütücüsüz kalır (sahte yürütücü yok).
+schema:
+  $schema: https://json-schema.org/draft/2020-12/schema
+  type: object
+  properties:
+    girdi:
+      type: object
+      description: Referans anlık görüntüsü (repodaki
+        cloud_automation/reference_server.json). Bağlı görevler için gerekir.
+    task_ids:
+      type: array
+      description: Katalogdan görev kimlikleri, örn. ["data.05", "database.03",
+        "economics.03", "data.12", "compute.01"]
+      items:
+        type: string
+  required:
+    - task_ids
