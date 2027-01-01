@@ -1,0 +1,22 @@
+summary: Entegrasyon ve orkestrasyon kategorisi (11 görev) — yürütücü bağlaması
+  yok, tümü BLOCKED_NO_EXECUTOR
+description: ''
+lock: '!inline f/otonom_bulut/modul_integration.script.lock'
+kind: script
+schema:
+  $schema: https://json-schema.org/draft/2020-12/schema
+  type: object
+  properties:
+    girdi:
+      type: object
+      description: ''
+      default: null
+      properties: {}
+    task_ids:
+      type: array
+      description: ''
+      default: null
+      items:
+        type: string
+      originalType: string[]
+  required: []

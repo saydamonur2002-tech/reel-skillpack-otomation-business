@@ -1,0 +1,22 @@
+summary: Çapraz kategori denetimi (CLOUD-G33, CLOUD-G34) — üyeleri sahip
+  kategoriye işaret eder, hiçbir şey çalıştırmaz
+description: ''
+lock: '!inline f/otonom_bulut/modul_cross_domain.script.lock'
+kind: script
+schema:
+  $schema: https://json-schema.org/draft/2020-12/schema
+  type: object
+  properties:
+    girdi:
+      type: object
+      description: ''
+      default: null
+      properties: {}
+    task_ids:
+      type: array
+      description: ''
+      default: null
+      items:
+        type: string
+      originalType: string[]
+  required: []
